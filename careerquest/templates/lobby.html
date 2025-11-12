@@ -1,0 +1,55 @@
+<!-- templates/lobby.html -->
+{% extends "base.html" %}
+{% block title %}Lobby{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Lobby</h2>
+    <div>
+      <strong>{{ current_user.name }}</strong> • Points: <span class="badge bg-success">{{ current_user.points }}</span>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Memory Match</h5>
+          <p class="card-text">Find pairs as quickly as possible. The board is randomized each attempt.</p>
+          <a class="btn btn-primary" href="{{ url_for('game_module', module='memory') }}">Play Memory</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Logic Puzzle</h5>
+          <p class="card-text">Timed reasoning questions. Each attempt uses randomized questions.</p>
+          <a class="btn btn-primary" href="{{ url_for('game_module', module='logic') }}">Play Logic</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Analytical Skills</h5>
+          <p class="card-text">Pattern recognition and analytic MCQs. Randomized per attempt.</p>
+          <a class="btn btn-primary" href="{{ url_for('game_module', module='analytical') }}">Play Analytical</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Technical Skills</h5>
+          <p class="card-text">Short technical MCQs. Randomized per attempt.</p>
+          <a class="btn btn-primary" href="{{ url_for('game_module', module='technical') }}">Play Technical</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

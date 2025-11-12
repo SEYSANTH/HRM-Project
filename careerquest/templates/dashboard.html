@@ -1,0 +1,55 @@
+<!-- templates/dashboard.html -->
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Your Dashboard</h2>
+    <div>
+      <strong>{{ current_user.name }}</strong> • Points: <span class="badge bg-success">{{ current_user.points }}</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Table (left) -->
+    <div class="col-md-6">
+      <h5>Attempt History</h5>
+      <div class="table-responsive">
+        <table class="table table-sm" id="scoresTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Module</th>
+              <th>Score</th>
+              <th>Time (s)</th>
+              <th>Perf Index</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Chart (right) -->
+    <div class="col-md-6">
+      <h5>Performance Index over time</h5>
+      <div class="chart-area" style="height:360px;">
+        <canvas id="scoresChart"></canvas>
+      </div>
+      <p class="small text-muted mt-2">Performance Index = Score ÷ Time Taken (date-only shown).</p>
+    </div>
+  </div>
+
+  <p id="errorBox" class="text-danger mt-3"></p>
+</div>
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+{% endblock %}

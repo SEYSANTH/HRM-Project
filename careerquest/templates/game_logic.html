@@ -1,0 +1,27 @@
+<!-- templates/game_logic.html -->
+{% extends "base.html" %}
+{% block title %}Logic Puzzle{% endblock %}
+{% block content %}
+<div class="container mt-3">
+  <h3>Logic Puzzle</h3>
+
+  <div id="desc" class="alert alert-info">
+    <p>Answer timed logic questions. Each attempt uses randomized questions.</p>
+    <button id="startLogic" class="btn btn-primary">Start Logic Quiz</button>
+    <a class="btn btn-link" href="{{ url_for('lobby') }}">Back to Lobby</a>
+  </div>
+
+  <div id="logicArea" style="display:none;">
+    <div class="mb-2">Question <span id="qnum">0</span>/<span id="qtotal">0</span> • Time left: <span id="qtimer">0</span>s</div>
+    <div id="questionBox" class="mb-3 h5"></div>
+    <div id="choicesBox" class="list-group mb-3"></div>
+    <div>
+      <button id="restartBtn" class="btn btn-secondary" onclick="location.reload()">Restart</button>
+      <a class="btn btn-link" href="{{ url_for('lobby') }}">Back to Lobby</a>
+    </div>
+  </div>
+</div>
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/logic.js') }}"></script>
+{% endblock %}
+{% endblock %}

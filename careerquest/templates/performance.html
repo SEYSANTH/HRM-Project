@@ -1,0 +1,77 @@
+<!-- templates/performance.html -->
+{% extends "base.html" %}
+{% block title %}Performance{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Performance Summary</h2>
+    <div>
+      <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#pointsInfo">How points & level are calculated</button>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5>Total Points: <span class="h3">{{ stats.total_points or 0 }}</span></h5>
+      <h6>Level: <span class="badge bg-primary">{{ level_name }}</span></h6>
+      <p class="small text-muted">{{ level_reco }}</p>
+    </div>
+  </div>
+
+  <h5>Module stats</h5>
+  <table class="table table-striped mb-4">
+    <thead><tr><th>Module</th><th>Average Score</th><th>Best Score</th></tr></thead>
+    <tbody>
+      <tr><td>Memory</td>
+          <td>{{ (stats.average_memory or 0) | round(2) }}</td>
+          <td>{{ stats.best_memory or 0 }}</td>
+      </tr>
+
+      <tr><td>Logic</td>
+          <td>{{ (stats.average_logic or 0) | round(2) }}</td>
+          <td>{{ stats.best_logic or 0 }}</td>
+      </tr>
+
+      <tr><td>Analytical</td>
+          <td>{{ (stats.average_analytical or 0) | round(2) }}</td>
+          <td>{{ stats.best_analytical or 0 }}</td>
+      </tr>
+
+      <tr><td>Technical</td>
+          <td>{{ (stats.average_technical or 0) | round(2) }}</td>
+          <td>{{ stats.best_technical or 0 }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert alert-info">
+    <strong>Attempt Score (weighted):</strong><br>
+    <code>Attempt Score = Base Score × Speed Factor × Consistency Factor</code>
+    <ul>
+      <li><strong>Base Score</strong> = raw score (0–100)</li>
+      <li><strong>Speed Factor</strong> = <code>max(0.6, 1 - (time_taken / max_allowed_time) × 0.4)</code></li>
+      <li><strong>Consistency Factor</strong> = <code>1 - stddev(last 5 scores) / 100</code> (min 0.5)</li>
+    </ul>
+
+    <strong>Total Points:</strong> average(Attempt Scores) × 6 (10% penalty if &gt;5 attempts/day)
+    <p class="small mt-2">Levels: Beginner (0–149), Developing (150–299), Skilled (300–599), Expert (600+)</p>
+  </div>
+
+  <a href="{{ url_for('lobby') }}" class="btn btn-secondary mt-3">Back to Lobby</a>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="pointsInfo" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Points & Level Calculation</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p><strong>Attempt Score</strong> = Score × Speed × Consistency (see above).</p>
+        <p><strong>Total Points</strong> = average(Attempt Scores) × 6.</p>
+        <p>Penalty: if you attempt more than 5 times in a single UTC day, a 10% penalty is applied to total points (prevents farming).</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Analytical Skills{% endblock %}
+
+{% block content %}
+<h3>Analytical Skills</h3>
+<p class="small text-muted">Short analytical questions. Each attempt uses randomized questions.</p>
+
+<div id="desc" class="alert alert-info">
+  <h5>About this game</h5>
+  <p>You'll get a set of analytical questions (pattern/puzzle style). Each attempt uses different questions and is timed.</p>
+  <button id="startAnalytical" class="btn btn-primary">Start Analytical Quiz</button>
+  <a class="btn btn-link" href="{{ url_for('lobby') }}">Back to Lobby</a>
+</div>
+
+<div id="quizArea" style="display:none;">
+  <div id="questionBox" class="mb-3"></div>
+  <div id="choicesBox" class="list-group mb-3"></div>
+
+  <div class="mb-2">
+    <span>Question <span id="qnum">0</span>/<span id="qtotal">0</span></span> •
+    <span>Time left: <span id="qtimer">0</span>s</span>
+  </div>
+
+  <div>
+    <button id="restartBtn" class="btn btn-secondary">Restart</button>
+    <a class="btn btn-link" href="{{ url_for('lobby') }}">Back to Lobby</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analytical.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!-- templates/game_technical.html -->
+{% extends "base.html" %}
+{% block title %}Technical Skills{% endblock %}
+{% block content %}
+<h3>Technical Skills</h3>
+<p class="small text-muted">Short technical MCQs. Each attempt uses a random set of questions.</p>
+
+<div id="desc" class="alert alert-info">
+  <h5>About this game</h5>
+  <p>Test basic technical knowledge (concepts, simple code logic). Questions are randomized each attempt.</p>
+  <button id="startTechnical" class="btn btn-primary">Start Technical Quiz</button>
+  <a class="btn btn-link" href="{{ url_for('lobby') }}">Back to Lobby</a>
+</div>
+
+<div id="quizArea" style="display:none;">
+  <div id="questionBox" class="mb-3"></div>
+  <div id="choicesBox" class="list-group mb-3"></div>
+  <div class="mb-2">
+    <span>Question <span id="qnum">0</span>/<span id="qtotal">0</span></span> •
+    <span>Time left: <span id="qtimer">0</span>s</span>
+  </div>
+  <div>
+    <button id="restartBtn" class="btn btn-secondary">Restart</button>
+    <a class="btn btn-link" href="{{ url_for('lobby') }}">Back to Lobby</a>
+  </div>
+</div>
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/technical.js') }}"></script>
+{% endblock %}
+{% endblock %}

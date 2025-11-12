@@ -1,0 +1,21 @@
+<!-- templates/about.html -->
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h2>About / Journal Context</h2>
+<p>
+  CareerQuest is a lightweight prototype designed for pre-employment training and assessment.
+  The purpose is to provide candidates with gamified exercises that test memory and logic, log performance
+  over time, and produce a simple journal (exportable CSV) for reflection or sharing with mentors.
+</p>
+
+<h4>How to use</h4>
+<ol>
+  <li>Register and login.</li>
+  <li>From the Lobby, try the Memory Match and Logic Puzzle modules.</li>
+  <li>Complete attempts to accumulate points. Visit Dashboard to review progress and charts.</li>
+  <li>Admins may export journal data from the /export endpoint for analysis.</li>
+</ol>
+
+<p class="text-muted small">This is a beginner-friendly demo project. Replace placeholder secrets in <code>app.py</code> before deploying publicly.</p>
+{% endblock %}

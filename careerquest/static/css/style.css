@@ -1,0 +1,20 @@
+/* static/css/style.css */
+/* Basic styling for CareerQuest - keep minimal for beginners */
+
+/* Ensure main content doesn't stretch too wide */
+main.container {
+  max-width: 1000px;
+}
+
+/* Cards */
+.card {
+  border-radius: 8px;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 576px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* Ensure chart area keeps a stable height */
+.chart-area { position: relative; height: 320px; min-height: 200px; }
+#scoresChart { width: 100% !important; }

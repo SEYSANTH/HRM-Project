@@ -1,0 +1,55 @@
+<!-- templates/game_memory.html -->
+{% extends "base.html" %}
+{% block title %}Memory Game{% endblock %}
+{% block head %}
+<style>
+  .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .mem-card { background: #f8f9fa; border: 1px solid #ddd; height: 80px; display:flex; align-items:center; justify-content:center; font-size:32px; cursor:pointer; }
+  .mem-card.matched { background:#d1e7dd; cursor:default; }
+</style>
+{% endblock %}
+{% block content %}
+<h3>Memory Match</h3>
+<p class="small text-muted">Match pairs. Timer starts on first flip.</p>
+
+<div id="desc" class="alert alert-info">
+  <h5>About this game</h5>
+  <p>Find pairs of matching cards. The card set is randomized each attempt, and the timer starts on the first flip.</p>
+  <button id="startMemory" class="btn btn-primary">Start Memory</button>
+  <a class="btn btn-link" href="{{ url_for('lobby') }}">Back to Lobby</a>
+</div>
+
+<div id="gameAreaWrapper" style="display:none;">
+  <div class="mb-2">
+    <span>Time: <span id="timer">0</span>s</span> •
+    <span>Moves: <span id="moves">0</span></span> •
+    <span>Matches: <span id="matches">0</span>/8</span>
+  </div>
+  <div id="gameArea" class="card-grid"></div>
+  <div class="mt-3">
+    <button id="restartBtn" class="btn btn-secondary">Restart</button>
+    <a class="btn btn-link" href="{{ url_for('lobby') }}">Back to Lobby</a>
+  </div>
+</div>
+
+<div class="mb-2">
+  <span>Time: <span id="timer">0</span>s</span> •
+  <span>Moves: <span id="moves">0</span></span> •
+  <span>Matches: <span id="matches">0</span>/8</span>
+</div>
+
+<div id="gameArea" class="card-grid"></div>
+
+<div class="mt-3">
+  <button id="restartBtn" class="btn btn-secondary">Restart</button>
+  <a class="btn btn-link" href="{{ url_for('lobby') }}">Back to Lobby</a>
+</div>
+
+<!-- Include memory.js -->
+{% block scripts %}
+<script>
+  const CURRENT_USER = {{ current_user.id }};
+</script>
+<script src="{{ url_for('static', filename='js/memory.js') }}"></script>
+{% endblock %}
+{% endblock %}
